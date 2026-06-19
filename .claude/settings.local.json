@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 gen_pbxproj.py)",
+      "Bash(xcodebuild -version)",
+      "Bash(xcodebuild -showsdks)",
+      "Bash(xcodebuild -project SmartFeed.xcodeproj -scheme SmartFeed -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 13' -configuration Debug build CODE_SIGNING_ALLOWED=NO)"
+    ]
+  }
+}
