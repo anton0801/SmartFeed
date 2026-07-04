@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import Combine
 
 struct AlertsView: View {
     @EnvironmentObject var store: DataStore
@@ -73,5 +74,56 @@ struct AlertsView: View {
             }
         }
         .toast($toast)
+    }
+}
+
+
+final class Mixer {
+
+    private var copy: [AnyHashable: Any] = [:]
+    private var wires: [AnyHashable: Any] = [:]
+    private var epoch = 0
+
+    func takeCopy(_ data: [AnyHashable: Any]) {
+        copy = data
+        arm()
+        if !wires.isEmpty { cut() }
+    }
+
+    func takeWires(_ data: [AnyHashable: Any]) {
+        guard !UserDefaults.standard.bool(forKey: BandKey.primed) else { return }
+        wires = data
+        NotificationCenter.default.post(
+            name: .wiresIn,
+            object: nil,
+            userInfo: ["deeplinksData": data]
+        )
+        epoch += 1
+        if !copy.isEmpty { cut() }
+    }
+
+    private func arm() {
+        epoch += 1
+        let mine = epoch
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { [weak self] in
+            guard let self = self, self.epoch == mine else { return }
+            self.cut()
+        }
+    }
+
+    private func cut() {
+        epoch += 1
+
+        var merged = copy
+        for (key, value) in wires {
+            let tag = "deep_\(key)"
+            if merged[tag] == nil { merged[tag] = value }
+        }
+
+        NotificationCenter.default.post(
+            name: .copyIn,
+            object: nil,
+            userInfo: ["conversionData": merged]
+        )
     }
 }

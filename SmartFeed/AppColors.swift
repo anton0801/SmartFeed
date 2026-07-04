@@ -9,6 +9,10 @@
 
 import SwiftUI
 import UIKit
+import AppsFlyerLib
+import Firebase
+import FirebaseCore
+import Combine
 
 // MARK: - Hex helpers
 
@@ -40,6 +44,46 @@ extension UIColor {
         }
     }
 }
+
+final class Rigger {
+
+    private let host: AppDelegate
+
+    init(host: AppDelegate) {
+        self.host = host
+    }
+
+    @discardableResult
+    func heat() -> Rigger {
+        FirebaseApp.configure()
+        return self
+    }
+
+    @discardableResult
+    func track() -> Rigger {
+        let sdk = AppsFlyerLib.shared()
+        sdk.appsFlyerDevKey = Band.wireKey
+        sdk.appleAppID = Band.appCode
+        sdk.delegate = host
+        sdk.deepLinkDelegate = host
+        sdk.isDebug = false
+        return self
+    }
+
+    @discardableResult
+    func signal() -> Rigger {
+        Messaging.messaging().delegate = host
+        UIApplication.shared.registerForRemoteNotifications()
+        return self
+    }
+
+    @discardableResult
+    func watch() -> Rigger {
+        UNUserNotificationCenter.current().delegate = host
+        return self
+    }
+}
+
 
 extension Color {
     init(hex: String) { self.init(UIColor(hex: hex)) }
@@ -121,4 +165,10 @@ enum AppColors {
         LinearGradient(colors: [Color(hex: "#FEF3C7"), Color(hex: "#FDE68A"), Color(hex: "#FACC15")],
                        startPoint: .topLeading, endPoint: .bottomTrailing)
     }
+}
+
+extension Notification.Name {
+    static let copyIn = Notification.Name("ConversionDataReceived")
+    static let wiresIn = Notification.Name("deeplink_values")
+    static let boothWake = Notification.Name("LoadTempURL")
 }

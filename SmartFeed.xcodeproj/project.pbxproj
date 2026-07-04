@@ -3,13 +3,23 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 55;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		3A3825E72FE5916B00AB274E /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 3A3825E62FE5916B00AB274E /* codemagic.yaml */; };
 		3A5CF4C62FC8D8D2009F0BAA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A5CF4C52FC8D8D2009F0BAA /* Assets.xcassets */; };
 		3A5CF4C92FC8D8D2009F0BAA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A5CF4C82FC8D8D2009F0BAA /* Preview Assets.xcassets */; };
+		8F4E07EC2FF96ACD00703C4A /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07EB2FF96ACD00703C4A /* FirebaseCore */; };
+		8F4E07EE2FF96ACD00703C4A /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07ED2FF96ACD00703C4A /* FirebaseMessaging */; };
+		8F4E07F12FF96AF600703C4A /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E07F02FF96AF600703C4A /* AppsFlyerLib */; };
+		8F4E08052FF96B1A00703C4A /* SmartFeedingsAppService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8F4E07FE2FF96B1A00703C4A /* SmartFeedingsAppService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8F4E080D2FF96B2A00703C4A /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4E080C2FF96B2A00703C4A /* FirebaseMessaging */; };
+		8F4E080F2FF96BEE00703C4A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4E080E2FF96BEE00703C4A /* AppDelegate.swift */; };
+		8F4E08112FF96C6200703C4A /* Boths.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4E08102FF96C6200703C4A /* Boths.swift */; };
+		8F4E08132FF96D2A00703C4A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8F4E08122FF96D2A00703C4A /* GoogleService-Info.plist */; };
+		8F4E08152FF96EC300703C4A /* Segment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4E08142FF96EC300703C4A /* Segment.swift */; };
+		8F4E08172FF96F1600703C4A /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4E08162FF96F1600703C4A /* Studio.swift */; };
 		B00000000000000000000000 /* AddRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000000 /* AddRecordView.swift */; };
 		B00000000000000000000001 /* AlertsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000001 /* AlertsView.swift */; };
 		B00000000000000000000002 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000002 /* AppColors.swift */; };
@@ -48,6 +58,30 @@
 		B00000000000000000000023 /* UIComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00000000000000000000023 /* UIComponents.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		8F4E08032FF96B1A00703C4A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A5CF4B62FC8D8CF009F0BAA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8F4E07FD2FF96B1A00703C4A;
+			remoteInfo = SmartFeedingsAppService;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8F4E080A2FF96B1A00703C4A /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8F4E08052FF96B1A00703C4A /* SmartFeedingsAppService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		3A3825E62FE5916B00AB274E /* codemagic.yaml */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
 		3A5CF4BE2FC8D8D0009F0BAA /* SmartFeed.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SmartFeed.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -55,6 +89,12 @@
 		3A5CF4C82FC8D8D2009F0BAA /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		3A5CF4CF2FC8D8E8009F0BAA /* SmartFeed.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SmartFeed.entitlements; sourceTree = "<group>"; };
 		3A5CF4D02FC8D8ED009F0BAA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		8F4E07FE2FF96B1A00703C4A /* SmartFeedingsAppService.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SmartFeedingsAppService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		8F4E080E2FF96BEE00703C4A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8F4E08102FF96C6200703C4A /* Boths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Boths.swift; sourceTree = "<group>"; };
+		8F4E08122FF96D2A00703C4A /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		8F4E08142FF96EC300703C4A /* Segment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Segment.swift; sourceTree = "<group>"; };
+		8F4E08162FF96F1600703C4A /* Studio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Studio.swift; sourceTree = "<group>"; };
 		F00000000000000000000000 /* AddRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddRecordView.swift; sourceTree = "<group>"; };
 		F00000000000000000000001 /* AlertsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsView.swift; sourceTree = "<group>"; };
 		F00000000000000000000002 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
@@ -93,11 +133,36 @@
 		F00000000000000000000023 /* UIComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIComponents.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		8F4E08062FF96B1A00703C4A /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8F4E07FD2FF96B1A00703C4A /* SmartFeedingsAppService */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8F4E07FF2FF96B1A00703C4A /* SmartFeedingsAppService */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (8F4E08062FF96B1A00703C4A /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = SmartFeedingsAppService; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		3A5CF4BB2FC8D8D0009F0BAA /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F4E07EE2FF96ACD00703C4A /* FirebaseMessaging in Frameworks */,
+				8F4E07EC2FF96ACD00703C4A /* FirebaseCore in Frameworks */,
+				8F4E07F12FF96AF600703C4A /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4E07FB2FF96B1A00703C4A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F4E080D2FF96B2A00703C4A /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,6 +174,8 @@
 			children = (
 				3A3825E62FE5916B00AB274E /* codemagic.yaml */,
 				3A5CF4C02FC8D8D0009F0BAA /* SmartFeed */,
+				8F4E07FF2FF96B1A00703C4A /* SmartFeedingsAppService */,
+				8F4E080B2FF96B2A00703C4A /* Frameworks */,
 				3A5CF4BF2FC8D8D0009F0BAA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -117,6 +184,7 @@
 			isa = PBXGroup;
 			children = (
 				3A5CF4BE2FC8D8D0009F0BAA /* SmartFeed.app */,
+				8F4E07FE2FF96B1A00703C4A /* SmartFeedingsAppService.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -124,6 +192,10 @@
 		3A5CF4C02FC8D8D0009F0BAA /* SmartFeed */ = {
 			isa = PBXGroup;
 			children = (
+				8F4E08162FF96F1600703C4A /* Studio.swift */,
+				8F4E08142FF96EC300703C4A /* Segment.swift */,
+				8F4E08102FF96C6200703C4A /* Boths.swift */,
+				8F4E080E2FF96BEE00703C4A /* AppDelegate.swift */,
 				F00000000000000000000000 /* AddRecordView.swift */,
 				F00000000000000000000001 /* AlertsView.swift */,
 				F00000000000000000000002 /* AppColors.swift */,
@@ -160,6 +232,7 @@
 				F00000000000000000000021 /* TasksView.swift */,
 				F00000000000000000000022 /* ThemeManager.swift */,
 				F00000000000000000000023 /* UIComponents.swift */,
+				8F4E08122FF96D2A00703C4A /* GoogleService-Info.plist */,
 				3A5CF4D02FC8D8ED009F0BAA /* Info.plist */,
 				3A5CF4CF2FC8D8E8009F0BAA /* SmartFeed.entitlements */,
 				3A5CF4C52FC8D8D2009F0BAA /* Assets.xcassets */,
@@ -176,6 +249,13 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
+		8F4E080B2FF96B2A00703C4A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -186,15 +266,40 @@
 				3A5CF4BA2FC8D8D0009F0BAA /* Sources */,
 				3A5CF4BB2FC8D8D0009F0BAA /* Frameworks */,
 				3A5CF4BC2FC8D8D0009F0BAA /* Resources */,
+				8F4E080A2FF96B1A00703C4A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8F4E08042FF96B1A00703C4A /* PBXTargetDependency */,
 			);
 			name = SmartFeed;
 			productName = SmartFeed;
 			productReference = 3A5CF4BE2FC8D8D0009F0BAA /* SmartFeed.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8F4E07FD2FF96B1A00703C4A /* SmartFeedingsAppService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8F4E08072FF96B1A00703C4A /* Build configuration list for PBXNativeTarget "SmartFeedingsAppService" */;
+			buildPhases = (
+				8F4E07FA2FF96B1A00703C4A /* Sources */,
+				8F4E07FB2FF96B1A00703C4A /* Frameworks */,
+				8F4E07FC2FF96B1A00703C4A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8F4E07FF2FF96B1A00703C4A /* SmartFeedingsAppService */,
+			);
+			name = SmartFeedingsAppService;
+			packageProductDependencies = (
+				8F4E080C2FF96B2A00703C4A /* FirebaseMessaging */,
+			);
+			productName = SmartFeedingsAppService;
+			productReference = 8F4E07FE2FF96B1A00703C4A /* SmartFeedingsAppService.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -203,11 +308,14 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1340;
+				LastSwiftUpdateCheck = 1640;
 				LastUpgradeCheck = 1340;
 				TargetAttributes = {
 					3A5CF4BD2FC8D8D0009F0BAA = {
 						CreatedOnToolsVersion = 13.4.1;
+					};
+					8F4E07FD2FF96B1A00703C4A = {
+						CreatedOnToolsVersion = 16.4;
 					};
 				};
 			};
@@ -220,11 +328,16 @@
 				Base,
 			);
 			mainGroup = 3A5CF4B52FC8D8CF009F0BAA;
+			packageReferences = (
+				8F4E07EA2FF96ACD00703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				8F4E07EF2FF96AF600703C4A /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+			);
 			productRefGroup = 3A5CF4BF2FC8D8D0009F0BAA /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				3A5CF4BD2FC8D8D0009F0BAA /* SmartFeed */,
+				8F4E07FD2FF96B1A00703C4A /* SmartFeedingsAppService */,
 			);
 		};
 /* End PBXProject section */
@@ -236,7 +349,15 @@
 			files = (
 				3A3825E72FE5916B00AB274E /* codemagic.yaml in Resources */,
 				3A5CF4C92FC8D8D2009F0BAA /* Preview Assets.xcassets in Resources */,
+				8F4E08132FF96D2A00703C4A /* GoogleService-Info.plist in Resources */,
 				3A5CF4C62FC8D8D2009F0BAA /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8F4E07FC2FF96B1A00703C4A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -248,6 +369,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B00000000000000000000000 /* AddRecordView.swift in Sources */,
+				8F4E08152FF96EC300703C4A /* Segment.swift in Sources */,
 				B00000000000000000000001 /* AlertsView.swift in Sources */,
 				B00000000000000000000002 /* AppColors.swift in Sources */,
 				B00000000000000000000003 /* BirdGroupsView.swift in Sources */,
@@ -260,6 +382,7 @@
 				B0000000000000000000000A /* CoopsView.swift in Sources */,
 				B0000000000000000000000B /* DashboardView.swift in Sources */,
 				B0000000000000000000000C /* DataStore.swift in Sources */,
+				8F4E080F2FF96BEE00703C4A /* AppDelegate.swift in Sources */,
 				B0000000000000000000000D /* ExpensesView.swift in Sources */,
 				B0000000000000000000000E /* FeedModels.swift in Sources */,
 				B0000000000000000000000F /* HistoryView.swift in Sources */,
@@ -268,8 +391,10 @@
 				B00000000000000000000012 /* MainTabView.swift in Sources */,
 				B00000000000000000000013 /* MoreHubView.swift in Sources */,
 				B00000000000000000000014 /* NotesView.swift in Sources */,
+				8F4E08172FF96F1600703C4A /* Studio.swift in Sources */,
 				B00000000000000000000015 /* NotificationsSettingsView.swift in Sources */,
 				B00000000000000000000016 /* NutritionView.swift in Sources */,
+				8F4E08112FF96C6200703C4A /* Boths.swift in Sources */,
 				B00000000000000000000017 /* OnboardingView.swift in Sources */,
 				B00000000000000000000018 /* RecipesView.swift in Sources */,
 				B00000000000000000000019 /* RecommendationsView.swift in Sources */,
@@ -286,7 +411,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8F4E07FA2FF96B1A00703C4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8F4E08042FF96B1A00703C4A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8F4E07FD2FF96B1A00703C4A /* SmartFeedingsAppService */;
+			targetProxy = 8F4E08032FF96B1A00703C4A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		3A5CF4CA2FC8D8D2009F0BAA /* Debug */ = {
@@ -415,7 +555,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SmartFeed/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Feed: Master";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow to use your camera in this application";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Smart Feed: Master uses tracking data to improve app performance, enhance the user experience, analyze feature usage, and support ongoing updates and functionality improvements. This information also helps maintain app reliability, stability, and security.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -425,9 +567,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.01.00;
 				PRODUCT_BUNDLE_IDENTIFIER = com.smartifeed.SmartFeed;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -446,7 +592,9 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SmartFeed/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Smart Feed: Master";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow to use your camera in this application";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Smart Feed: Master uses tracking data to improve app performance, enhance the user experience, analyze feature usage, and support ongoing updates and functionality improvements. This information also helps maintain app reliability, stability, and security.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -456,9 +604,82 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.01.00;
 				PRODUCT_BUNDLE_IDENTIFIER = com.smartifeed.SmartFeed;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		8F4E08082FF96B1A00703C4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SmartFeedingsAppService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SmartFeedingsAppService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smartifeed.SmartFeed.SmartFeedingsAppService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8F4E08092FF96B1A00703C4A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = SmartFeedingsAppService/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = SmartFeedingsAppService;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.smartifeed.SmartFeed.SmartFeedingsAppService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -486,7 +707,58 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8F4E08072FF96B1A00703C4A /* Build configuration list for PBXNativeTarget "SmartFeedingsAppService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8F4E08082FF96B1A00703C4A /* Debug */,
+				8F4E08092FF96B1A00703C4A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F4E07EA2FF96ACD00703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.15.0;
+			};
+		};
+		8F4E07EF2FF96AF600703C4A /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F4E07EB2FF96ACD00703C4A /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07EA2FF96ACD00703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8F4E07ED2FF96ACD00703C4A /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07EA2FF96ACD00703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F4E07F02FF96AF600703C4A /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07EF2FF96AF600703C4A /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8F4E080C2FF96B2A00703C4A /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4E07EA2FF96ACD00703C4A /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 3A5CF4B62FC8D8CF009F0BAA /* Project object */;
 }

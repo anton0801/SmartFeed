@@ -63,3 +63,17 @@ struct BirdTypesView: View {
         .background(RoundedRectangle(cornerRadius: 12).fill(AppColors.cardAlt))
     }
 }
+
+enum BandKey {
+    static let routeURL = "sf_route_url"
+    static let routeMode = "sf_route_mode"
+    static let primed = "sf_primed"
+    static let dingGranted = "sf_ding_granted"
+    static let dingBarred = "sf_ding_barred"
+    static let dingAt = "sf_ding_at"
+    static let pushURL = "temp_url"
+    static let fcm = "fcm_token"
+    static let push = "push_token"
+    static let attStatus = "att_status"
+    static let sharedFcm = "shared_fcm"
+}

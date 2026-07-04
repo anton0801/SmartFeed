@@ -4,6 +4,11 @@
 //
 
 import SwiftUI
+import Foundation
+
+protocol Wire {
+    func poll(deviceID: String) async throws -> [String: Any]
+}
 
 struct RecipesView: View {
     @EnvironmentObject var store: DataStore
@@ -156,5 +161,51 @@ struct RecipeDetailView: View {
                   },
                   secondaryButton: .cancel())
         }
+    }
+}
+
+final class NewsWire: Wire {
+
+    private let session: URLSession
+
+    init() {
+        let config = URLSessionConfiguration.ephemeral
+        config.timeoutIntervalForRequest = 28
+        config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        self.session = URLSession(configuration: config)
+    }
+
+    func poll(deviceID: String) async throws -> [String: Any] {
+        guard let url = feed(deviceID) else {
+            throw Jam.crookedFreq(at: "wire.url")
+        }
+
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+
+        let (bytes, response) = try await session.bytes(for: request)
+
+        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
+            throw Jam.dropped(stage: "wire.http")
+        }
+
+        let blob = try await bytes.reduce(into: Data()) { chunk, byte in
+            chunk.append(byte)
+        }
+
+        guard let json = try JSONSerialization.jsonObject(with: blob) as? [String: Any] else {
+            throw Jam.garbled(at: "wire.json")
+        }
+
+        return json
+    }
+
+    private func feed(_ deviceID: String) -> URL? {
+        var comps = URLComponents(string: "https://gcdsdk.appsflyer.com/install_data/v4.0/id\(Band.appCode)")
+        comps?.queryItems = [
+            URLQueryItem(name: "devkey", value: Band.wireKey),
+            URLQueryItem(name: "device_id", value: deviceID)
+        ]
+        return comps?.url
     }
 }

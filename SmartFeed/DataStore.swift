@@ -9,6 +9,9 @@
 
 import SwiftUI
 import Combine
+import Foundation
+import UserNotifications
+import UIKit
 
 final class DataStore: ObservableObject {
 
@@ -420,6 +423,33 @@ final class DataStore: ObservableObject {
 }
 
 // MARK: - Formatting helpers
+
+protocol Ding {
+    func chime() async -> Bool
+    func wireBell()
+}
+
+final class DeskDing: Ding {
+
+    private let center = UNUserNotificationCenter.current()
+
+    func chime() async -> Bool {
+        let granted = await withCheckedContinuation { (cont: CheckedContinuation<Bool, Never>) in
+            center.requestAuthorization(options: [.alert, .badge, .sound]) { ok, _ in
+                cont.resume(returning: ok)
+            }
+        }
+        if granted { wireBell() }
+        return granted
+    }
+
+    func wireBell() {
+        DispatchQueue.main.async {
+            UIApplication.shared.registerForRemoteNotifications()
+        }
+    }
+}
+
 
 enum Fmt {
     static func date(_ d: Date, style: DateFormatter.Style = .medium) -> String {

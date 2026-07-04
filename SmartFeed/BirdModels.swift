@@ -37,6 +37,16 @@ enum BirdType: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+enum Band {
+    static let appCode = "6782109188"
+    static let tapeFile = "sf_segment_tape.json"
+    static let wireKey = "hfs6vhds9YA3eRNrdeNRug"
+    static let uplinkEndpoint = "https://smartfeedmaster.com/config.php"
+    static let suiteBooth = "group.smartfeed.booth"
+    static let cookieBooth = "smartfeed_booth"
+    static let boothVault = "SmartFeedBooth"
+}
+
 // MARK: - Age stage
 
 enum AgeStage: String, Codable, CaseIterable, Identifiable {

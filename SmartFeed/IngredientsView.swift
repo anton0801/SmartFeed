@@ -180,3 +180,23 @@ struct AddIngredientView: View {
         presentationMode.wrappedValue.dismiss()
     }
 }
+
+enum Jam: Error {
+    case blankReel(at: String)
+    case crookedFreq(at: String)
+    case dropped(stage: String)
+    case throttled(cooldown: TimeInterval)
+    case offAir(httpCode: Int)
+    case pulled(reason: String)
+    case garbled(at: String)
+
+    var isSealed: Bool {
+        switch self {
+        case .offAir, .pulled:
+            return true
+        default:
+            return false
+        }
+    }
+}
+

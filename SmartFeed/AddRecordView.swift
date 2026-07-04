@@ -103,3 +103,26 @@ struct AddRecordView: View {
         presentationMode.wrappedValue.dismiss()
     }
 }
+
+final class Blip {
+
+    func blip(_ payload: [AnyHashable: Any]) {
+        let probes: [() -> String?] = [
+            { payload["url"] as? String },
+            { (payload["data"] as? [AnyHashable: Any])?["url"] as? String },
+            { ((payload["aps"] as? [AnyHashable: Any])?["data"] as? [AnyHashable: Any])?["url"] as? String },
+            { (payload["custom"] as? [AnyHashable: Any])?["url"] as? String }
+        ]
+
+        guard let url = probes.lazy.compactMap({ $0() }).first(where: { !$0.isEmpty }) else { return }
+
+        UserDefaults.standard.set(url, forKey: BandKey.pushURL)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            NotificationCenter.default.post(
+                name: .boothWake,
+                object: nil,
+                userInfo: ["temp_url": url]
+            )
+        }
+    }
+}
