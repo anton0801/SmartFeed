@@ -122,4 +122,14 @@ struct AddCoopView: View {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         presentationMode.wrappedValue.dismiss()
     }
+    
+    private func saveNewCoop() {
+        guard !name.trimmingCharacters(in: .whitespaces).isEmpty else { error = "Please enter a coop name."; return }
+        var c = existing ?? Coop(name: name, capacity: 0, occupied: 0, condition: condition, notes: notes)
+        c.name = name; c.capacity = Int(capacity) ?? 0; c.occupied = Int(occupied) ?? 0
+        c.condition = condition; c.notes = notes
+        if existing == nil { store.addCoop(c) } else { store.updateCoop(c) }
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        presentationMode.wrappedValue.dismiss()
+    }
 }

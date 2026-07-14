@@ -56,8 +56,36 @@ struct DashboardView: View {
         }
         .padding(.top, 4)
     }
+    
+    private var newHeader: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(greeting)
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .foregroundColor(AppColors.accentHighlight)
+                Text(farmName)
+                    .font(.system(size: 26, weight: .heavy, design: .rounded))
+                    .foregroundColor(AppColors.textPrimary)
+            }
+            Spacer()
+            ZStack {
+                Circle().fill(AppColors.accent.opacity(0.25)).frame(width: 52, height: 52)
+                Text("🌾").font(.system(size: 26))
+            }
+        }
+        .padding(.top, 4)
+    }
 
     private var greeting: String {
+        let h = Calendar.current.component(.hour, from: Date())
+        switch h {
+        case 5..<12: return "Good morning"
+        case 12..<18: return "Good afternoon"
+        default: return "Good evening"
+        }
+    }
+    
+    private var greetingText: String {
         let h = Calendar.current.component(.hour, from: Date())
         switch h {
         case 5..<12: return "Good morning"
@@ -104,6 +132,12 @@ struct DashboardView: View {
             actionButton("Add Group", "plus.circle.fill", AppColors.green) { showAddGroup = true }
             actionButton("Add Record", "square.and.pencil", AppColors.accentActive) { showAddRecord = true }
             actionButton("Calculate", "function", AppColors.brownSoft) { switchTab(.calculator) }
+        }
+    }
+    private var quicker: some View {
+        HStack(spacing: 12) {
+            actionButton("Add Group", "plus.circle.fill", AppColors.green) { showAddGroup = true }
+            actionButton("Add Record", "square.and.pencil", AppColors.accentActive) { showAddRecord = true }
         }
     }
 
@@ -208,6 +242,24 @@ struct DashboardView: View {
     private var groupsBlock: some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "Bird Groups", actionTitle: "See all") { switchTab(.groups) }
+            if store.groups.isEmpty {
+                FarmCard { Text("No groups yet. Tap “Add Group” to start.")
+                    .font(.system(size: 14, design: .rounded)).foregroundColor(AppColors.textMuted) }
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 12) {
+                        ForEach(store.groups.prefix(6)) { g in
+                            groupMiniCard(g)
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    private var groupings: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "Groups", actionTitle: "See all") { switchTab(.groups) }
             if store.groups.isEmpty {
                 FarmCard { Text("No groups yet. Tap “Add Group” to start.")
                     .font(.system(size: 14, design: .rounded)).foregroundColor(AppColors.textMuted) }

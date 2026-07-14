@@ -99,6 +99,16 @@ final class DataStore: ObservableObject {
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         return try? encoder.encode(snap)
     }
+    
+    func exportAllDataToJSON() -> Data? {
+        let snap = Snapshot(groups: groups, coops: coops, ingredients: ingredients,
+                            recipes: recipes, records: records, tasks: tasks, events: events,
+                            alerts: alerts, recommendations: recommendations, notes: notes,
+                            expenses: expenses, history: history)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return try? encoder.encode(snap)
+    }
 
     func eraseAll() {
         groups = []; coops = []; recipes = []; records = []; tasks = []; events = []
